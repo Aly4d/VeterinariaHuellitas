@@ -1,4 +1,4 @@
-package cl.duoc.veterinariahuellitas.DAO;
+package cl.duoc.veterinariahuellitas.dao;
 
 public class PersistenciaException extends Exception {
     public PersistenciaException(String message) {

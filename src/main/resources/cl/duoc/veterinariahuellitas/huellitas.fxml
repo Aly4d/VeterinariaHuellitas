@@ -1,16 +1,336 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="1300"
+            prefHeight="800">
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.veterinariahuellitas.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+    <!-- ENCABEZADO -->
+    <top>
+        <VBox spacing="5"
+              style="-fx-background-color: #176b60;
+                     -fx-padding: 20;">
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+            <Label text="Veterinaria Huellitas"
+                   style="-fx-font-size: 24px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Sistema de gestión de atenciones veterinarias"
+                   style="-fx-text-fill: white;"/>
+
+        </VBox>
+    </top>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+
+        <SplitPane dividerPositions="0.40">
+
+            <items>
+
+                <!-- FORMULARIO -->
+                <ScrollPane fitToWidth="true">
+
+                    <content>
+
+                        <VBox spacing="12"
+                              style="-fx-padding: 20;">
+
+                            <Label text="Registro de atención"
+                                   style="-fx-font-size: 20px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Separator/>
+
+                            <!-- DATOS GENERALES -->
+                            <Label text="Datos generales"
+                                   style="-fx-font-weight: bold;"/>
+
+                            <GridPane hgap="10" vgap="10">
+
+                                <columnConstraints>
+                                    <ColumnConstraints minWidth="130"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                </columnConstraints>
+
+                                <Label text="Tipo de atención:"
+                                       GridPane.rowIndex="0"/>
+
+                                <ComboBox fx:id="cbTipoAtencion"
+                                          promptText="Seleccione"
+                                          maxWidth="Infinity"
+                                          GridPane.columnIndex="1"
+                                          GridPane.rowIndex="0"/>
+
+                                <Label text="Código:"
+                                       GridPane.rowIndex="1"/>
+
+                                <TextField fx:id="txtCodigo"
+                                           promptText="Automático"
+                                           editable="false"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="1"/>
+
+                                <Label text="Nombre mascota:"
+                                       GridPane.rowIndex="2"/>
+
+                                <TextField fx:id="txtNombreMascota"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="2"/>
+
+                                <Label text="Especie:"
+                                       GridPane.rowIndex="3"/>
+
+                                <ComboBox fx:id="cbEspecie"
+                                          maxWidth="Infinity"
+                                          GridPane.columnIndex="1"
+                                          GridPane.rowIndex="3"/>
+
+                                <Label text="Edad:"
+                                       GridPane.rowIndex="4"/>
+
+                                <TextField fx:id="txtEdad"
+                                           promptText="0 a 30 años"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="4"/>
+
+                                <Label text="Peso:"
+                                       GridPane.rowIndex="5"/>
+
+                                <TextField fx:id="txtPeso"
+                                           promptText="Peso en kg"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="5"/>
+
+                                <Label text="Estado:"
+                                       GridPane.rowIndex="6"/>
+
+                                <ComboBox fx:id="cbEstado"
+                                          maxWidth="Infinity"
+                                          GridPane.columnIndex="1"
+                                          GridPane.rowIndex="6"/>
+
+                            </GridPane>
+
+                            <Separator/>
+
+                            <!-- DATOS DEL TUTOR -->
+                            <Label text="Datos del tutor"
+                                   style="-fx-font-weight: bold;"/>
+
+                            <GridPane hgap="10" vgap="10">
+
+                                <columnConstraints>
+                                    <ColumnConstraints minWidth="130"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                </columnConstraints>
+
+                                <Label text="Tutor existente:"
+                                       GridPane.rowIndex="0"/>
+
+                                <ComboBox fx:id="cbTutor"
+                                          promptText="Seleccione tutor"
+                                          maxWidth="Infinity"
+                                          GridPane.columnIndex="1"
+                                          GridPane.rowIndex="0"/>
+
+                                <Label text="RUT:"
+                                       GridPane.rowIndex="1"/>
+
+                                <TextField fx:id="txtRutTutor"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="1"/>
+
+                                <Label text="Nombre:"
+                                       GridPane.rowIndex="2"/>
+
+                                <TextField fx:id="txtNombreTutor"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="2"/>
+
+                                <Label text="Teléfono:"
+                                       GridPane.rowIndex="3"/>
+
+                                <TextField fx:id="txtTelefonoTutor"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="3"/>
+
+                            </GridPane>
+
+                            <Button fx:id="btnGuardarTutor"
+                                    text="Registrar nuevo tutor"/>
+
+                            <Separator/>
+
+                            <!-- CONSULTA MÉDICA -->
+                            <VBox fx:id="panelConsulta"
+                                  spacing="10"
+                                  visible="false"
+                                  managed="false">
+
+                                <Label text="Datos de consulta médica"
+                                       style="-fx-font-weight: bold;"/>
+
+                                <Label text="Especialidad:"/>
+
+                                <ComboBox fx:id="cbEspecialidad"
+                                          maxWidth="Infinity"/>
+
+                                <CheckBox fx:id="chkExamenes"
+                                          text="Requiere exámenes"/>
+
+                            </VBox>
+
+                            <!-- PELUQUERÍA -->
+                            <VBox fx:id="panelPeluqueria"
+                                  spacing="10"
+                                  visible="false"
+                                  managed="false">
+
+                                <Label text="Datos de peluquería"
+                                       style="-fx-font-weight: bold;"/>
+
+                                <Label text="Servicio:"/>
+
+                                <ComboBox fx:id="cbServicio"
+                                          maxWidth="Infinity"/>
+
+                                <Label text="Tamaño:"/>
+
+                                <ComboBox fx:id="cbTamano"
+                                          maxWidth="Infinity"/>
+
+                            </VBox>
+
+                            <Separator/>
+
+                            <!-- COSTO -->
+                            <Label fx:id="lblCostoCalculado"
+                                   text="Costo estimado: $0"
+                                   style="-fx-font-size: 16px;
+                                          -fx-font-weight: bold;"/>
+
+                            <!-- BOTONES -->
+                            <HBox spacing="10">
+
+                                <Button fx:id="btnRegistrar"
+                                        text="Registrar"/>
+
+                                <Button fx:id="btnGuardarCambios"
+                                        text="Guardar cambios"
+                                        disable="true"/>
+
+                                <Button fx:id="btnLimpiar"
+                                        text="Limpiar"/>
+
+                            </HBox>
+
+                        </VBox>
+
+                    </content>
+
+                </ScrollPane>
+
+                <!-- TABLA DE REGISTROS -->
+                <VBox spacing="12"
+                      style="-fx-padding: 20;">
+
+                    <Label text="Atenciones registradas"
+                           style="-fx-font-size: 20px;
+                                  -fx-font-weight: bold;"/>
+
+                    <!-- BÚSQUEDA -->
+                    <HBox spacing="10">
+
+                        <TextField fx:id="txtBuscar"
+                                   promptText="Buscar por código o tutor"
+                                   HBox.hgrow="ALWAYS"/>
+
+                        <ComboBox fx:id="cbFiltroTipo"
+                                  promptText="Todos los tipos"
+                                  prefWidth="170"/>
+
+                    </HBox>
+
+                    <!-- TABLEVIEW -->
+                    <TableView fx:id="tablaAtenciones"
+                               VBox.vgrow="ALWAYS">
+
+                        <columns>
+
+                            <TableColumn fx:id="colCodigo"
+                                         text="Código"
+                                         prefWidth="90"/>
+
+                            <TableColumn fx:id="colTipo"
+                                         text="Tipo"
+                                         prefWidth="110"/>
+
+                            <TableColumn fx:id="colMascota"
+                                         text="Mascota"
+                                         prefWidth="100"/>
+
+                            <TableColumn fx:id="colTutor"
+                                         text="Tutor"
+                                         prefWidth="120"/>
+
+                            <TableColumn fx:id="colEstado"
+                                         text="Estado"
+                                         prefWidth="120"/>
+
+                            <TableColumn fx:id="colCosto"
+                                         text="Costo"
+                                         prefWidth="90"/>
+
+                        </columns>
+
+                    </TableView>
+
+                    <!-- BOTONES DE TABLA -->
+                    <HBox spacing="10">
+
+                        <Button fx:id="btnEditar"
+                                text="Editar"/>
+
+                        <Button fx:id="btnEliminar"
+                                text="Eliminar"/>
+
+                        <Button fx:id="btnVerComprobante"
+                                text="Ver comprobante"/>
+
+                        <Button fx:id="btnActualizarTabla"
+                                text="Actualizar"/>
+
+                    </HBox>
+
+                    <Separator/>
+
+                    <!-- INDICADORES -->
+                    <HBox spacing="15">
+
+                        <Label fx:id="lblTotalAtenciones"
+                               text="Total: 0"/>
+
+                        <Label fx:id="lblConsultasActivas"
+                               text="Consultas: 0/8"/>
+
+                        <Label fx:id="lblPeluqueriasActivas"
+                               text="Peluquerías: 0/5"/>
+
+                    </HBox>
+
+                    <Label fx:id="lblValorTotal"
+                           text="Valor total: $0"
+                           style="-fx-font-weight: bold;"/>
+
+                </VBox>
+
+            </items>
+
+        </SplitPane>
+
+    </center>
+
+</BorderPane>

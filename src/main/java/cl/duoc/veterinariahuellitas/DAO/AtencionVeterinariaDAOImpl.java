@@ -1,4 +1,4 @@
-package cl.duoc.veterinariahuellitas.DAO;
+package cl.duoc.veterinariahuellitas.dao;
 
 import cl.duoc.veterinariahuellitas.conexion.ConexionBD;
 import cl.duoc.veterinariahuellitas.model.AtencionVeterinaria;
