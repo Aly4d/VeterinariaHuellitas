@@ -1,5 +1,7 @@
 package cl.duoc.veterinariahuellitas.controller;
 
+import cl.duoc.veterinariahuellitas.dao.AtencionVeterinariaDAO;
+import cl.duoc.veterinariahuellitas.dao.AtencionVeterinariaDAOImpl;
 import cl.duoc.veterinariahuellitas.model.AtencionVeterinaria;
 import cl.duoc.veterinariahuellitas.model.ComprobanteServicio;
 import cl.duoc.veterinariahuellitas.model.ConsultaMedica;
@@ -17,6 +19,8 @@ import javafx.scene.layout.VBox;
 import java.util.Optional;
 
 public class HuellitasController {
+
+    private final AtencionVeterinariaDAO dao = new AtencionVeterinariaDAOImpl();
 
     @FXML
     private ComboBox<String> cbTipoAtencion;
