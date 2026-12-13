@@ -1,6 +1,7 @@
 package cl.duoc.veterinariahuellitas.controller;
 
 import cl.duoc.veterinariahuellitas.dao.AtencionVeterinariaDAO;
+import cl.duoc.veterinariahuellitas.dao.PersistenciaException;
 import cl.duoc.veterinariahuellitas.dao.AtencionVeterinariaDAOImpl;
 import cl.duoc.veterinariahuellitas.model.AtencionVeterinaria;
 import cl.duoc.veterinariahuellitas.model.ComprobanteServicio;
@@ -155,7 +156,7 @@ public class HuellitasController {
         actualizarCodigo();
         cambiarTipoAtencion();
         actualizarCosto();
-        actualizarIndicadores();
+        cargarTabla();
     }
 
     private void cargarComboBox() {
@@ -260,11 +261,20 @@ public class HuellitasController {
 
     @FXML
     private void cargarTabla() {
+        try {
+            listaAtenciones.setAll(dao.obtenerTodos());
+            tablaAtenciones.refresh();
+            actualizarIndicadores();
+            aplicarFiltros();
 
-        tablaAtenciones.refresh();
+        } catch (PersistenciaException e) {
+            mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Error de base de datos",
+                    e.getMessage()
+            );
+        }
 
-        actualizarIndicadores();
-        aplicarFiltros();
     }
 
     private void configurarBusqueda() {
@@ -442,13 +452,15 @@ public class HuellitasController {
 
         Tutor tutor = cbTutor.getValue();
 
-        if (tutor == null) {
-            throw new IllegalArgumentException(
-                    "Debe seleccionar o registrar un tutor."
-            );
+        if (tutor != null) {
+            return tutor;
         }
 
-        return tutor;
+        return new Tutor(
+                txtRutTutor.getText().trim(),
+                txtNombreTutor.getText().trim(),
+                txtTelefonoTutor.getText().trim()
+        );
     }
 
     private AtencionVeterinaria crearAtencion(String codigo) {
@@ -556,8 +568,21 @@ public class HuellitasController {
 
     @FXML
     private void registrar() {
-
         try {
+            listaAtenciones.setAll(dao.obtenerTodos());
+
+            int mayor = 0;
+
+            for (AtencionVeterinaria a : listaAtenciones) {
+                String codigo = a.getCodigo();
+
+                if (codigo != null && codigo.startsWith("VET-")) {
+                    int numero = Integer.parseInt(codigo.substring(4));
+                    mayor = Math.max(mayor, numero);
+                }
+            }
+
+            siguienteCodigo = mayor + 1;
 
             String codigo = generarCodigo();
 
@@ -565,12 +590,9 @@ public class HuellitasController {
 
             validarLimites(atencion);
 
-            listaAtenciones.add(atencion);
+            dao.insertar(atencion);
 
-            siguienteCodigo++;
-
-            actualizarIndicadores();
-
+            cargarTabla();
             limpiarFormulario();
 
             mostrarAlerta(
@@ -580,18 +602,23 @@ public class HuellitasController {
             );
 
         } catch (NumberFormatException e) {
-
             mostrarAlerta(
                     Alert.AlertType.ERROR,
                     "Datos incorrectos",
-                    "La edad debe ser un número entero y el peso un número válido."
+                    "Revise la edad y el peso."
             );
 
         } catch (IllegalArgumentException | IllegalStateException e) {
-
             mostrarAlerta(
                     Alert.AlertType.ERROR,
                     "Validación",
+                    e.getMessage()
+            );
+
+        } catch (PersistenciaException e) {
+            mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Error de base de datos",
                     e.getMessage()
             );
         }
@@ -699,7 +726,7 @@ public class HuellitasController {
     }
 
     @FXML
-    private void guardarCambios() {
+    private void guardarCambios() throws PersistenciaException {
 
         if (atencionEnEdicion == null) {
             return;
@@ -715,17 +742,8 @@ public class HuellitasController {
                     modificada.getEstado()
             );
 
-            int posicion = listaAtenciones.indexOf(atencionEnEdicion);
-
-            if (posicion == -1) {
-                throw new IllegalArgumentException(
-                        "No se encontró la atención."
-                );
-            }
-
-            listaAtenciones.set(posicion, modificada);
-
-            actualizarIndicadores();
+            dao.actualizar(modificada);
+            cargarTabla();
 
             limpiarFormulario();
 
@@ -792,7 +810,7 @@ public class HuellitasController {
     }
 
     @FXML
-    private void eliminar() {
+    private void eliminar() throws PersistenciaException {
 
         AtencionVeterinaria seleccionada =
                 tablaAtenciones.getSelectionModel().getSelectedItem();
@@ -828,9 +846,8 @@ public class HuellitasController {
         if (respuesta.isPresent()
                 && respuesta.get() == ButtonType.OK) {
 
-            listaAtenciones.remove(seleccionada);
-
-            actualizarIndicadores();
+            dao.eliminar(seleccionada.getCodigo());
+            cargarTabla();
             limpiarFormulario();
 
             mostrarAlerta(

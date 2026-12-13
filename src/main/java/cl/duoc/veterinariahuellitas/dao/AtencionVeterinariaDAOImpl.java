@@ -116,7 +116,7 @@ public class AtencionVeterinariaDAOImpl implements  AtencionVeterinariaDAO {
 
     @Override
     public void actualizar(AtencionVeterinaria atencion) throws PersistenciaException {
-        String sql ="update atencion_veterinaria" +
+        String sql ="update atencion_veterinaria " +
                     "set rut_tutor = ?, nombre_tutor = ?, telefono_tutor = ?, " +
                     "nombre_mascota = ?, especie = ?, peso = ?, edad = ?, " +
                     "estado = ?, costo_total = ?, especialidad = ?, " +
