@@ -1,0 +1,41 @@
+DROP DATABASE IF EXISTS veterinaria_huellitas;
+CREATE DATABASE veterinaria_huellitas CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
+USE veterinaria_huellitas;
+
+
+CREATE TABLE tipo_atencion (
+    id_tipo      INT          NOT NULL,
+    descripcion  VARCHAR(30)  NOT NULL,
+    CONSTRAINT pk_tipo_atencion PRIMARY KEY (id_tipo),
+    CONSTRAINT uq_tipo_atencion_descripcion UNIQUE (descripcion)
+);
+
+
+CREATE TABLE atencion_veterinaria (
+    id                  INT            NOT NULL AUTO_INCREMENT,
+    id_tipo             INT            NOT NULL,
+    codigo              VARCHAR(20)    NOT NULL,
+    rut_tutor           VARCHAR(15)    NOT NULL,
+    nombre_tutor        VARCHAR(100)   NOT NULL,
+    telefono_tutor      VARCHAR(20)    NOT NULL,
+    nombre_mascota      VARCHAR(60)    NOT NULL,
+    especie             VARCHAR(30)    NOT NULL,
+    peso                DECIMAL(10,2)  NOT NULL,
+    edad                INT            NOT NULL,
+    estado              VARCHAR(30)    NOT NULL,
+    costo_total         DECIMAL(10,2)  NOT NULL,
+    especialidad        VARCHAR(40)    NULL,
+    requiere_examenes   BOOLEAN        NULL,
+    servicio            VARCHAR(40)    NULL,
+    tamano              VARCHAR(20)    NULL,
+    CONSTRAINT pk_atencion_veterinaria PRIMARY KEY (id),
+    CONSTRAINT uq_atencion_codigo UNIQUE (codigo),
+    CONSTRAINT fk_atencion_tipo FOREIGN KEY (id_tipo) REFERENCES tipo_atencion (id_tipo),
+    CONSTRAINT ck_atencion_edad CHECK (edad BETWEEN 0 AND 30),
+    CONSTRAINT ck_atencion_peso CHECK (peso > 0),
+    CONSTRAINT ck_atencion_costo CHECK (costo_total >= 0),
+    CONSTRAINT ck_atencion_estado CHECK (estado IN ('Ingresado', 'En atención', 'Listo para retiro', 'Entregado')),
+    CONSTRAINT ck_atencion_especialidad CHECK (especialidad IS NULL OR especialidad IN ('General', 'Dermatología', 'Cardiología')),
+    CONSTRAINT ck_atencion_servicio CHECK (servicio IS NULL OR servicio IN ('Baño sanitario', 'Corte higiénico', 'Corte completo')),
+    CONSTRAINT ck_atencion_tamano CHECK (tamano IS NULL OR tamano IN ('Pequeño', 'Mediano', 'Grande'))
+);
